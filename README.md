@@ -1,3 +1,9 @@
+# Tech Stack
+-   **Framework:** [React](https://reactjs.org/) (with Hooks)
+-   **Build Tool:** [Vite](https://vitejs.dev/) for a lightning-fast development experience.
+-   **Styling:** [Tailwind CSS](https://tailwindcss.com/) for a utility-first, responsive design.
+-   **Icons:** [Lucide React](https://lucide.dev/) for clean and lightweight SVG icons.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
