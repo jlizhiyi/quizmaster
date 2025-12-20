@@ -20,6 +20,7 @@ const shuffleArray = (array) => {
  */
 
 export const generateQuiz = (allQuestions, numQuestions) => {
+    if (!allQuestions?.length) return [];
     const shuffledQuestions = shuffleArray([...allQuestions]).slice(0, numQuestions);
     return shuffledQuestions.map(question => {
         const correctAnswer = question.options[question.correct];

@@ -2,7 +2,7 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}", // This is the crucial line you need
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {},

@@ -11,6 +11,7 @@ import ProgressStats from '../components/quiz/ProgressStats';
 import QuestionCard from '../components/quiz/QuestionCard';
 import QuizControls from '../components/quiz/QuizControls';
 import QuestionNavigator from '../components/quiz/QuestionNavigator';
+import ConceptModal from '../components/quiz/ConceptModal';
 
 const QUIZ_LENGTH = 10;
 
@@ -23,6 +24,7 @@ export default function AWSQuizPage() {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [userAnswers, setUserAnswers] = useState({});
   const [score, setScore] = useState(0);
+  const [activeConcept, setActiveConcept] = useState(null);
 
   // --- State Transition Handlers ---
   const handleStartQuiz = () => {
@@ -84,6 +86,19 @@ export default function AWSQuizPage() {
     setSelectedAnswer(null);
   };
 
+  const handleResetQuiz = () => {
+    setQuizQuestions(generateQuiz(awsQuestions, QUIZ_LENGTH));
+    setCurrentQuestionIndex(0);
+    setSelectedAnswer(null);
+    setUserAnswers({});
+    setScore(0);
+    // Stays in 'in_progress' state, just resets the quiz
+  };
+
+  const handleConceptClick = (concept) => {
+    setActiveConcept(concept);
+  };
+
   // --- Conditional Rendering ---
   if (quizState === 'welcome') {
     return <WelcomeScreen onStartQuiz={handleStartQuiz} />;
@@ -123,6 +138,7 @@ export default function AWSQuizPage() {
           selectedAnswer={userAnswers[currentQuestionIndex]?.selected ?? selectedAnswer}
           handleAnswerSelect={handleAnswerSelect}
           showResult={showResult}
+          onConceptClick={handleConceptClick}
         />
         <QuizControls 
           prevQuestion={prevQuestion}
@@ -132,12 +148,17 @@ export default function AWSQuizPage() {
           showResult={showResult}
           isLastQuestion={currentQuestionIndex === quizQuestions.length - 1}
           onFinishQuiz={handleFinishQuiz}
+          resetQuiz={handleResetQuiz}
         />
         <QuestionNavigator
           questions={quizQuestions}
           currentQuestionIndex={currentQuestionIndex}
           userAnswers={userAnswers}
           handleNavClick={handleNavClick}
+        />
+        <ConceptModal 
+          concept={activeConcept} 
+          onClose={() => setActiveConcept(null)} 
         />
       </div>
     </div>

@@ -5,7 +5,8 @@ export default function QuestionCard({
     question,
     selectedAnswer,
     handleAnswerSelect,
-    showResult
+    showResult,
+    onConceptClick,
 }) {
     if (!question) return <div className="text-center p-8">Loading question...</div>;
 
@@ -43,14 +44,17 @@ export default function QuestionCard({
                 </div>
             </div>
 
-            {showResult && (
-                <div className="mb-6">
-                    <div className={`p-4 rounded-lg ${selectedAnswer === question.correct ? 'bg-green-50 border-2 border-green-200' : 'bg-red-50 border-2 border-red-200'}`}>
-                        <div className={`font-semibold mb-2 ${selectedAnswer === question.correct ? 'text-green-800' : 'text-red-800'}`}>
-                            {selectedAnswer === question.correct ? 'Correct!' : 'Incorrect'}
-                        </div>
-                        <div className="text-gray-700 text-sm leading-relaxed">{question.explanation}</div>
-                    </div>
+            {showResult && question.keyConcepts && (
+                <div className="mt-4 flex gap-2">
+                    {question.keyConcepts.map((concept, idx) => (
+                        <button 
+                            key={idx}
+                            onClick={() => onConceptClick(concept)} // passed from parent
+                            className="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded hover:bg-blue-200"
+                        >
+                            Explain: {concept.term}
+                        </button>
+                    ))}
                 </div>
             )}
         </div>
